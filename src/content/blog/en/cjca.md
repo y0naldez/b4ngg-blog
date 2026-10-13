@@ -17,25 +17,11 @@ Throughout the post, I will talk about my preparation, the importance of practic
 
 In my opinion, CJCA is a very good starting point for those who want to begin developing a more complete view of cybersecurity, because it combines two worlds that are often studied separately: Red Team and Blue Team.
 
-On one hand, it forces you to think like an attacker: enumerate services, exploit vulnerabilities, gain access, escalate privileges, and move through an environment. On the other hand, it also requires you to analyze evidence, review logs, validate alerts, interpret suspicious activity, and justify why something does or does not represent a real threat.
+From an offensive perspective, it requires you to enumerate services, identify vulnerabilities, gain access, and escalate privileges. From a defensive perspective, it involves analyzing evidence, logs, and alerts to interpret suspicious activity and justify your conclusions.
 
-Something important you need to understand is that the assessment is not designed as a series of completely isolated challenges. It is not only about solving one point, finding a flag, and automatically moving on to the next one. The approach is closer to a practical scenario, where it is useful to analyze the context, organize the available information, and make decisions based on what you observe.
+The assessment is not presented simply as a collection of isolated challenges either. Its approach is closer to a practical scenario in which you need to understand the context, distinguish relevant information from noise, and connect findings to one another.
 
-That is why an important part of the process is learning how to ask good questions:
-
-* What information do I have available?
-* What information am I missing?
-* Is what I found actually useful?
-* Does this file contribute anything to the objective?
-* Does this event provide additional context?
-* Can this evidence help me better understand another part of the environment?
-* What information should I keep and what can I discard?
-
-That mindset shift is key. A finding by itself does not always mean much. What matters is asking whether it actually adds value, whether it can be validated, whether it is related to another point in the environment, or whether it helps build a better understanding of the scenario.
-
-The same applies to files, logs, users, processes, network connections, or any other data found during the assessment. Not everything will have the same level of importance. Part of the difficulty lies in interpreting the available information, identifying what is relevant, filtering out noise, and understanding how the findings connect to one another.
-
-For that reason, I believe this certification evaluates much more than technical knowledge or the use of tools. It also tests your working methodology, analytical ability, and the way you document your findings.
+For that reason, I believe CJCA evaluates more than technical knowledge or the use of tools. It also tests your judgment, analytical ability, and the way you communicate your findings.
 
 ---
 
@@ -43,19 +29,32 @@ For that reason, I believe this certification evaluates much more than technical
 
 One of the most common questions before taking CJCA is whether the Hack The Box preparation path is enough to pass the certification.
 
-Hack The Box requires completing its preparation path, and in my opinion, it is a very good foundation. The content starts with fundamental concepts and gradually moves toward more practical topics such as networking, Linux, Windows, enumeration, exploitation, WordPress, tool usage, and evidence analysis.
+Hack The Box requires completing its preparation path and, in my opinion, it provides a very solid foundation. The content begins with fundamental concepts and gradually progresses toward practical topics such as networking, Linux, Windows, enumeration, exploitation, WordPress, tool usage, and evidence analysis.
 
-Although the path includes practical exercises, I believe we should not rely only on that. The content gives you the foundation, but for the exam you also need to develop your own working methodology.
+However, completing the content should not be the only goal. The path teaches us concepts and techniques, but we are responsible for turning that knowledge into a working methodology that can be applied to different scenarios.
 
 **What do I mean by methodology?**
 
-I mean the series of steps we follow when approaching an environment, from initial enumeration to exploitation, post-exploitation, evidence analysis, and documentation. In each phase, we need to have a process: knowing what to review, how to interpret the information, how to validate a hypothesis, and how to decide what the next step should be.
+A methodology is a structured way of approaching an environment: a series of logical steps that helps us decide what to review, which questions to ask, how to interpret the results, and what action to take next. It is not a fixed recipe or a list of commands; it is a process that we can adapt as new information becomes available.
 
-For example, it is not just about running tools, but about understanding what we are looking for. During enumeration, we need to identify services, versions, technologies, and possible attack paths. During exploitation, we need to validate whether a vulnerability actually applies to the environment. During post-exploitation, we need to analyze what information we found, what permissions we have, what access we can expand, and how all of that relates to the final objective.
+Imagine that we encounter a web service we have never seen before. Without a methodology, we might start running tools or testing vulnerabilities at random. With a methodology, however, we know how to build an investigation path even when the technology is unfamiliar.
 
-That is why I believe the best way to prepare is to complement the path with Easy Hack The Box machines, both Linux and Windows, or with similar labs. By practicing in different scenarios, we face different services, errors, technologies, and exploitation paths, which helps us build a stronger methodology.
+We could begin with questions like these:
 
-At first, this methodology may feel like a rigid checklist: scanning ports, enumerating services, searching for vulnerabilities, testing credentials, reviewing permissions, documenting findings, and so on. But as we solve more machines, the process becomes more natural and organic.
+* What technology does the service use, and which version is it running?
+* What information do the headers, cookies, source code, or error messages reveal?
+* Are there directories, files, endpoints, or virtual hosts that we have not identified yet?
+* Does the application expose usernames, roles, or authentication mechanisms?
+* Does the official documentation mention default configurations or relevant behavior?
+* Are there known vulnerabilities for that version, and are their conditions actually met?
+
+The answers generate new hypotheses and determine the next step. If we identify a version, we research its documentation and known vulnerabilities. If we find an authentication panel, we look for users, exposed credentials, or default configurations. If we discover a new directory or endpoint, we analyze its purpose and the information it reveals. This allows us to stop acting at random and start making evidence-based decisions.
+
+The same logic applies to the rest of the environment. During exploitation, we need to confirm that a vulnerability actually applies. During post-exploitation, we need to analyze permissions, sensitive information, and opportunities to expand access. Throughout the entire process, we must document our findings and connect them to one another.
+
+That is why I recommend complementing the path with Easy Hack The Box machines, both Linux and Windows, or with similar labs. Their value lies not only in teaching us a new technique, but also in exposing us to different services, technologies, and errors so that we can practice this logical process repeatedly. The more scenarios we solve, the more natural it becomes to formulate questions, interpret results, and adapt our next steps.
+
+At first, the methodology may feel like a rigid checklist: scan ports, enumerate services, research technologies, validate vulnerabilities, review permissions, and document findings. With practice, it stops being a list we need to remember and becomes a natural way of investigating.
 
 In the end, preparing for CJCA is not about memorizing commands or answers, but about learning how to investigate, correlate information, and build an organized way to solve problems.
 
@@ -63,9 +62,7 @@ In the end, preparing for CJCA is not about memorizing commands or answers, but 
 
 ## Recommended Machines for Practice
 
-Something important I want to clarify is that I do not recommend these machines because they are the same as the exam or because they necessarily contain the same attack vectors. I recommend them because they help develop a working methodology, which for me was one of the most important skills during preparation.
-
-The idea is not to memorize exploitation paths, but to practice the full process: enumerate, interpret the information, research technologies, validate hypotheses, exploit when appropriate, review the compromised system, and document the findings.
+The following machines can serve as a starting point for putting the concepts from the path into practice. I do not recommend them because they reproduce the exam or necessarily share its attack vectors, but because they provide accessible scenarios in which we can test our analysis process.
 
 | Linux | Windows |
 |---|---|
@@ -75,18 +72,31 @@ The idea is not to memorize exploitation paths, but to practice the full process
 | Keeper | Devel |
 | Blocky | Optimum |
 | Backdoor | Bastion |
+| Base | |
+| Postman | |
+| Busqueda | |
+| CodePartTwo | |
+| Editorial | |
 
-Even so, I do not think you should limit yourself only to these machines. Ideally, you should keep practicing until you feel that your methodology is solid enough across different scenarios.
+My recommendation is to try solving each machine on your own and keep a record of what you test. Before looking for help, review your results, research the technologies you identified, formulate new hypotheses, and make sure you have exhausted the reasonable investigation paths. The goal is to reach your actual limit, not to give up at the first obstacle.
 
-My recommendation is to try solving them on your own first. This helps you identify your own weaknesses: what things you did not enumerate, which services you overlooked, which commands you forgot to run, or where in the process you got stuck.
+Consulting a video, writeup, or guide after making that effort is not a bad thing. In fact, it can become one of the best ways to improve our methodology if we do it with the right objective. We should not simply look for the command that solves the machine, but identify why our process did not lead us to that point.
 
-After trying, you can complement your work with videos, writeups, or guides to compare your path with other people's approaches. The idea is not to copy the solution, but to detect missing pieces in your methodology and incorporate them into your own way of working.
+When comparing our approach with the solution, we can ask questions such as:
+
+* What information was available that we did not take into account?
+* Which service or feature did we fail to enumerate thoroughly enough?
+* Did we formulate an incorrect hypothesis or misinterpret a result?
+* Was there another technique for enumerating that service that we did not know?
+* Were we missing technical knowledge, or did we simply skip a step in our process?
+
+The answers tell us what we need to reinforce. If we discover a new way to enumerate a service, we document it and add it to our notes. If we overlooked an important piece of evidence, we review why we failed to recognize it. If the problem was an unfamiliar concept, we return to study it and then try to reproduce the solution without relying on the guide. This turns the writeup from a source of answers into a feedback tool.
 
 The Easy machine catalog on Hack The Box, both Linux and Windows, is quite broad. However, I think it is important not to move too far away from the scope of the preparation path.
 
-For example, if the path does not go deep into Active Directory, then spending time practicing AD environments should not be a specific priority for CJCA. It can be useful for your general growth, but it is not necessarily the most important thing when preparing for this certification.
+For example, if the path does not go deep into Active Directory, spending a significant part of your preparation on AD environments should not be a specific priority for CJCA. That knowledge can be valuable for your overall growth, but it is better to prioritize the topics and skills that are actually within the scope of the certification first.
 
-Use these machines as a starting point, but not as a definitive list. The real goal is to build a methodology that you can apply in different scenarios, not to memorize a specific exploitation path.
+This is not a definitive list either. We can practice with other machines and labs as long as we do so intentionally, analyze our mistakes, and use each obstacle to strengthen our working process.
 
 ---
 
@@ -110,19 +120,57 @@ That is why, during enumeration, we should not only ask ourselves "what files ex
 
 This kind of detail helps a lot when building methodology. It is not about memorizing a specific path or an isolated technique, but about understanding how the operating system reasons and how we can validate our hypotheses in an organized way. In a practical exam, that difference can be key: many times progress does not come from running more tools, but from correctly interpreting permissions, paths, users, groups, and accessible files.
 
+### The Post-Exploitation Mindset
+
+Post-exploitation is not only about obtaining a flag. It also involves identifying which other elements of the system could be useful or relevant to the penetration test. We need to remember that we are not dealing with isolated machines, but with a simulation of a security assessment within a company.
+
+This shift in mindset is important because it forces us to look beyond a user or `root` flag. Imagine gaining access to an external system during a real penetration test: you would not search for a flag. You would look for stored credentials, files containing sensitive information, system logs, or anything else that could provide access to additional services and systems. There are no flags in a real assessment; there are findings, evidence, and potential paths for expanding access.
+
+One practical way to guide this search is to filter for file extensions commonly associated with sensitive information.
+
+#### Interesting File Extensions
+
+| Extension | What it may contain |
+| --- | --- |
+| `.db` | SQLite databases, web application data, and users. |
+| `.sqlite` / `.sqlite3` | Users, hashes, sessions, and tokens. |
+| `.sql` | MySQL or MariaDB dumps and potential credentials. |
+| `.bak` | Database and configuration file backups. |
+| `.dump` | PostgreSQL or other database exports. |
+| `.mdb` | Microsoft Access databases. |
+| `.kdbx` | KeePass databases. |
+| `.json` | API keys, tokens, and configuration data. |
+| `.env` | Passwords, tokens, and other application secrets. |
+| `.yml` / `.yaml` | Docker, service, and application configurations or credentials. |
+| `.ini` / `.conf` | Service configurations and potential credentials. |
+| `.properties` | Java application configurations and passwords. |
+| `.p12` / `.pfx` | Digital certificates and private keys. |
+
+Understanding what each of these extensions represents opens new possibilities during post-exploitation. This does not mean assuming that every file will be useful, but recognizing which files deserve closer examination and analyzing their contents within the context of the environment.
+
+Automated enumeration never replaces a well-executed manual review. However, different factors may cause us to overlook a file or directory. In those cases, performing a second pass with an enumeration tool can help us validate what we have already reviewed and identify items we may have missed initially.
+
+For this task, I recommend **Credential Hunting** using its `clean` mode: <a href="https://github.com/y0naldez/Credential-Hunting" target="_blank" rel="noopener noreferrer">
+  Credential Hunting on GitHub
+</a>
+
+This is a fork that I have worked on and continue to update. Its purpose is to make it easier to find interesting files that may have gone unnoticed during manual enumeration, or to perform a quick review when we need to prioritize potential sources of credentials.
+
 ### Post-Exploitation With Enumeration Tools
 
-Another important point is to practice post-exploitation in an organized way. After gaining access to a system, we should not limit ourselves to looking for a flag or randomly checking files. Ideally, we should have a clear methodology to understand the environment: current user, groups, permissions, processes, services, scheduled tasks, configurations, exposed credentials, interesting paths, and possible ways to escalate privileges.
+While searching for interesting files helps us locate credentials and sensitive information, automated enumeration tools provide a different perspective: they offer a broader view of the system and can connect configurations that might appear insignificant when reviewed in isolation.
 
-In this phase, enumeration tools can be very useful, especially when we get stuck or feel that we have already reviewed the most obvious things. One of the best known is **PEASS-ng**, which includes scripts such as `linpeas` and `winpeas` to support enumeration on Linux and Windows.
+These tools can review users, groups, permissions, processes, services, scheduled tasks, environment variables, configurations, and other elements associated with potential privilege escalation vectors in a matter of minutes. One of the best known is **PEASS-ng**, which includes scripts such as `linpeas` and `winpeas` to support enumeration on Linux and Windows.
 
 You can review the project here: <a href="https://github.com/peass-ng/PEASS-ng/" target="_blank" rel="noopener noreferrer">
   PEASS-ng on GitHub
 </a>
 
-The idea is not to depend completely on these tools or execute scripts without understanding their output. What matters is using them as support within our post-exploitation methodology: reviewing the findings, interpreting what they mean, manually validating what is relevant, and deciding the next step based on evidence.
+Their main value is not limited to finding more information, but also lies in presenting the environment from a different perspective. For example, a tool may highlight the relationship between a service running with elevated privileges, a modifiable configuration file, and a path controlled by our user. Each element might go unnoticed on its own, but together they could reveal a privilege escalation opportunity.
 
-Including tools like PEASS-ng in your practice helps you recognize common patterns, detect weak configurations, and reinforce the habit of enumerating before trying to escalate privileges. In the end, the tool does not replace methodology, but it can help us be more organized and avoid missing important details.
+This does not mean that we should run the tool and follow every result automatically. Its output should be treated as a source of hypotheses: first, we identify the findings that appear relevant; then, we validate them manually; and finally, we determine whether they actually represent an exploitable vector within the context of the system.
+
+Practicing with PEASS-ng also helps us recognize common patterns and understand what comprehensive enumeration looks for. Over time, these patterns strengthen our manual methodology and allow us to evaluate both what the tool highlights and what it may have missed with better judgment.
 
 ---
 
@@ -159,6 +207,8 @@ That is why, when practicing Blue Team, my recommendation is not to stop at the 
 * Does the activity match reconnaissance, persistence, privilege escalation, or lateral movement?
 
 In short, for the Blue Team section, you do not need to memorize every possible alert. What matters is learning how to investigate, build a logical line of analysis, and justify your conclusions with clear evidence.
+
+If you want to reinforce this area through hands-on practice, the **Additional Resources** section includes a lab I created specifically for practicing alert analysis, log investigation, and evidence-based conclusions.
 
 ---
 
