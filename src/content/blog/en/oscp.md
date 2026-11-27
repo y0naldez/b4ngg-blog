@@ -205,7 +205,7 @@ My recommendation is to **document as you go** rather than waiting until the end
 
 Gaining access is not enough: you must show **how** you met each objective and provide the required proof. OffSec's <a href="https://help.offsec.com/hc/en-us/articles/360046787731-OSCP-Reporting-Requirements" target="_blank" rel="noopener noreferrer">reporting requirements</a> and <a href="https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide" target="_blank" rel="noopener noreferrer">Exam Guide</a> explain the documentation, screenshot, and submission rules. Points are awarded only for properly documented objectives.
 
-If you are new to writing pentest reports, use OSCP A, B, and C to practice. Document some of the machines as though they were exam targets: objective, relevant enumeration, exploitation, privilege escalation, commands, and evidence. Reporting practice from other certifications can help, but you must adapt the result to OffSec's specific rules. My <a href="/en/blog/cja_reporte/" target="_blank" rel="noopener noreferrer">CJCA-style report example</a> shows one way to organize findings, although **it is not an OSCP template**.
+If you are new to writing pentest reports, use OSCP A, B, and C to practice. Document some of the machines as though they were exam targets: objective, relevant enumeration, exploitation, privilege escalation, commands, and evidence. For guidance on what belongs in each section and how to present proof, see my <a href="/en/blog/oscp_report/">guide to writing the OSCP report</a>. At the end of that guide, you will find an illustrative PDF based on a Hack The Box machine and a fictional Active Directory environment.
 
 ## What would I change if I took OSCP again?
 
