@@ -25,10 +25,11 @@ const {
 	heroImage,
 	lang = 'en',
 	headings = [],
+	translationKey,
 } = Astro.props as Props;
 
 const tocHeadings = headings
-	.filter((item) => item.depth === 2 || item.depth === 3)
+	.filter((item) => item.depth === 2 || item.depth === 3 || (translationKey === 'oscp-report-example' && item.depth === 4))
 	.map((item) => ({
 		text: item.text,
 		href: `#${item.slug}`,
@@ -264,6 +265,17 @@ const tocExpandLabel = lang === 'es' ? 'Expandir contenido' : 'Expand content';
 				padding-left: 1.3rem;
 			}
 
+			.toc .depth-4 a {
+				padding-left: 1.7rem;
+				font-size: 0.82rem;
+			}
+
+			.toc .depth-4 a:hover,
+			.toc .depth-4 a:focus-visible,
+			.toc .depth-4 a.is-active {
+				padding-left: 2.15rem;
+			}
+
 			.title {
 				margin-bottom: 2.75rem;
 				padding-bottom: 1.75rem;
@@ -301,7 +313,9 @@ const tocExpandLabel = lang === 'es' ? 'Expandir contenido' : 'Expand content';
 
 			.prose :global(h2),
 			.prose :global(h3),
-			.prose :global(h4) {
+			.prose :global(h4),
+			.prose :global(h5),
+			.prose :global(h6) {
 				scroll-margin-top: 1.5rem;
 			}
 
@@ -376,6 +390,61 @@ const tocExpandLabel = lang === 'es' ? 'Expandir contenido' : 'Expand content';
 				margin-bottom: 0.75rem;
 				font-size: 1.15rem;
 				color: rgb(var(--black));
+			}
+
+			.report-guide :global(p) {
+				text-align: left;
+			}
+
+			.report-guide :global(h4) {
+				margin-top: 2rem;
+				margin-bottom: 0.7rem;
+				padding: 0.2rem 0 0.2rem 0.8rem;
+				font-size: 1.08rem;
+				font-weight: 700;
+				border-left: 3px solid var(--accent);
+			}
+
+			.report-guide :global(h4:has(+ h5)) {
+				margin-top: 2.4rem;
+				margin-bottom: 1rem;
+				padding: 0 0 0.55rem;
+				font-size: 1.25rem;
+				font-weight: 800;
+				border-left: 0;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+
+			.report-guide :global(h5) {
+				margin: 2rem 0 1rem;
+				padding: 0.55rem 0.8rem;
+				font-size: 0.94rem;
+				font-weight: 800;
+				line-height: 1.3;
+				letter-spacing: 0.025em;
+				color: rgb(var(--black));
+				background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+				border-left: 3px solid var(--accent);
+				border-radius: 0 10px 10px 0;
+			}
+
+			.report-guide :global(h6) {
+				margin: 1.5rem 0 0.45rem;
+				font-size: 1rem;
+				font-weight: 700;
+				line-height: 1.35;
+				color: rgb(var(--black));
+			}
+
+			.report-guide :global(h6)::before {
+				content: '';
+				display: inline-block;
+				width: 0.4rem;
+				height: 0.4rem;
+				margin-right: 0.55rem;
+				vertical-align: 0.12em;
+				background: var(--accent);
+				border-radius: 50%;
 			}
 
 			.prose :global(ul),
@@ -600,7 +669,7 @@ const tocExpandLabel = lang === 'es' ? 'Expandir contenido' : 'Expand content';
 				}
 
 				<div class="post-shell">
-					<div class="prose">
+					<div class:list={['prose', { 'report-guide': translationKey === 'oscp-report-example' }]}>
 						<div class="title">
 							<div class="date">
 								<FormattedDate date={pubDate} />
