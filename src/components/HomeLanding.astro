@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+type Props = { posts: CollectionEntry<'blog'>[]; lang: 'es' | 'en' };
+const { posts, lang } = Astro.props;
+const blogPath = lang === 'es' ? '/blog' : '/en/blog';
+const url = (post: CollectionEntry<'blog'>) => `${blogPath}/${post.id.replace(/^(es|en)\//, '')}/`;
+const latest = [...posts].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())[0];
+const copy = lang === 'es' ? {
+	title: 'Aprende del camino, no solo del resultado.',
+	intro: 'Guías, laboratorios y experiencias reales de certificación. Descubre cómo prepararte, qué errores evitar y cómo construir una metodología propia.',
+	blog: 'Explorar el blog', recent: 'Publicación reciente', read: 'Leer artículo',
+	section: 'Explora por certificación', sectionIntro: 'Elige un punto de partida y entra directamente a una guía.',
+	all: 'Ver todas las publicaciones', guide: 'Leer la guía', posts: 'publicaciones',
+	categories: [
+		{ name: 'CJCA', slug: 'cjca', description: 'Primeros pasos entre Red Team y Blue Team.' },
+		{ name: 'CPTS', slug: 'cpts', description: 'Metodología para un pentest de principio a fin.' },
+		{ name: 'OSCP', slug: 'oscp', description: 'Preparación, examen y lecciones aprendidas.' },
+	],
+} : {
+	title: 'Learn from the journey, not just the result.',
+	intro: 'Practical guides, labs, and first-hand certification experiences. Find out how to prepare, what mistakes to avoid, and how to build your own methodology.',
+	blog: 'Explore the blog', recent: 'Latest post', read: 'Read article',
+	section: 'Explore by certification', sectionIntro: 'Pick a starting point and jump straight into a guide.',
+	all: 'View all posts', guide: 'Read the guide', posts: 'posts',
+	categories: [
+		{ name: 'CJCA', slug: 'cjca', description: 'Your first steps in Red Team and Blue Team.' },
+		{ name: 'CPTS', slug: 'cpts', description: 'A methodology for end-to-end penetration testing.' },
+		{ name: 'OSCP', slug: 'oscp', description: 'Preparation, the exam, and lessons learned.' },
+	],
+};
+---
+
+<div class="home-landing">
+	<section class="hero" aria-labelledby="home-title">
+		<div class="hero-copy">
+			<h1 id="home-title">{copy.title}</h1>
+			<p class="intro">{copy.intro}</p>
+			<a class="primary-link" href={blogPath}>{copy.blog} <span aria-hidden="true">↗</span></a>
+		</div>
+		{latest && <a class="latest-card" href={url(latest)}>
+			{latest.data.heroImage && <Image src={latest.data.heroImage} alt="" width={640} height={360} loading="eager" />}
+			<div class="latest-content">
+				<span class="overline">{copy.recent} · <FormattedDate date={latest.data.pubDate} /></span>
+				<h2>{latest.data.title}</h2>
+				<span class="text-link">{copy.read} <span aria-hidden="true">↗</span></span>
+			</div>
+		</a>}
+	</section>
+	<section class="certifications" aria-labelledby="certifications-title">
+		<div class="section-heading">
+			<div>
+				<p class="section-kicker">CJCA <span>/</span> CPTS <span>/</span> OSCP</p>
+				<h2 id="certifications-title">{copy.section}</h2>
+				<p>{copy.sectionIntro}</p>
+			</div>
+			<a class="all-posts" href={blogPath}>{copy.all} <span aria-hidden="true">→</span></a>
+		</div>
+		<div class="cert-grid">
+			{copy.categories.map((category) => {
+				const post = posts.find((entry) => entry.id === `${lang}/${category.slug}`);
+				if (!post) return null;
+				const count = posts.filter((entry) => entry.data.category === category.name).length;
+				return <a class="cert-card" href={url(post)}>
+					<div class="cert-image">
+						{post.data.heroImage && <Image src={post.data.heroImage} alt="" width={560} height={315} loading="lazy" />}
+						<span class="cert-name">{category.name}</span>
+					</div>
+					<div class="cert-content">
+						<span class="overline">{count} {copy.posts}</span>
+						<h3>{post.data.title}</h3>
+						<p>{category.description}</p>
+						<span class="text-link">{copy.guide} <span aria-hidden="true">↗</span></span>
+					</div>
+				</a>;
+			})}
+		</div>
+	</section>
+</div>
+
+<style>
+	:global(main.home-main) { width: min(100% - 2rem, 1200px); padding: 2rem 0 4rem; }
+	.home-landing { width: min(100%, 1200px); margin: 0 auto; }
+	.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 2rem; align-items: center; padding: clamp(1.5rem, 4vw, 3.5rem); border: 1px solid rgb(var(--gray-light)); border-radius: 26px; background: radial-gradient(circle at 0 0, color-mix(in srgb, var(--accent) 16%, transparent), transparent 46%), var(--surface); box-shadow: var(--box-shadow); }
+	.hero-copy { max-width: 590px; }
+	.section-kicker { margin: 0 0 1.1rem; color: var(--accent-dark); font-size: .78rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+	h1 { max-width: 650px; margin: 0 0 1.2rem; font-size: clamp(2.5rem, 5vw, 4.4rem); line-height: 1.04; letter-spacing: -.055em; }
+	.intro { max-width: 540px; margin: 0 0 1.8rem; color: rgb(var(--gray-dark)); font-size: 1.08rem; line-height: 1.6; }
+	.primary-link { display: inline-flex; align-items: center; gap: 1.8rem; padding: .72rem 1.15rem; border-radius: 999px; background: var(--accent); color: white; font-weight: 800; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+	.primary-link:hover { transform: translateY(-3px); background: var(--accent-dark); color: white; }
+	.latest-card, .cert-card { display: block; min-width: 0; overflow: hidden; border: 1px solid rgb(var(--gray-light)); background: var(--surface); color: inherit; text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+	.latest-card { border-radius: 20px; box-shadow: 0 14px 35px rgba(0, 0, 0, .14); }
+	.latest-card:hover, .cert-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+	.latest-card :global(img), .cert-image :global(img) { display: block; width: 100%; object-fit: cover; border-radius: 0; }
+	.latest-card :global(img) { height: 225px; }
+	.latest-content { padding: 1.1rem 1.3rem 1.3rem; }
+	.overline { color: var(--accent-dark); font-size: .77rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+	.latest-content h2 { margin: .45rem 0 .85rem; font-size: clamp(1.25rem, 2.1vw, 1.6rem); line-height: 1.2; }
+	.text-link { display: inline-flex; align-items: center; gap: .35rem; color: var(--accent-dark); font-size: .88rem; font-weight: 800; }
+	.certifications { margin-top: 3rem; }
+	.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.25rem; }
+	.section-kicker { margin-bottom: .35rem; }
+	.section-kicker span { padding: 0 .5rem; color: rgb(var(--gray)); }
+	.section-heading h2 { margin: 0 0 .25rem; font-size: clamp(1.8rem, 3vw, 2.3rem); letter-spacing: -.045em; }
+	.section-heading p:last-child { margin: 0; color: rgb(var(--gray)); font-size: .97rem; }
+	.all-posts { flex: 0 0 auto; font-size: .88rem; font-weight: 800; text-decoration: none; }
+	.cert-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+	.cert-card { border-radius: 19px; }
+	.cert-image { position: relative; overflow: hidden; background: var(--background); }
+	.cert-image :global(img) { height: 185px; transition: transform .3s ease; }
+	.cert-card:hover .cert-image :global(img) { transform: scale(1.04); }
+	.cert-name { position: absolute; top: .85rem; left: .85rem; padding: .25rem .6rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; background: var(--surface); color: var(--accent-dark); font-size: .75rem; font-weight: 900; }
+	.cert-content { padding: 1.15rem 1.3rem 1.35rem; }
+	.cert-content h3 { min-height: 3.1em; margin: .35rem 0 .5rem; font-size: 1.2rem; line-height: 1.25; }
+	.cert-content p { margin: 0 0 1rem; color: rgb(var(--gray)); font-size: .9rem; line-height: 1.5; }
+	@media (max-width: 900px) { .hero { gap: 1.2rem; } .latest-card :global(img) { height: 185px; } .cert-image :global(img) { height: 150px; } }
+	@media (max-width: 720px) { .hero { grid-template-columns: 1fr; padding: 1.5rem; } .hero-copy { max-width: none; } .intro { font-size: 1rem; } .latest-card :global(img) { height: 200px; } .section-heading { align-items: start; flex-direction: column; } .certifications { margin-top: 2.2rem; } .cert-grid { grid-template-columns: 1fr; } .cert-image :global(img) { height: 205px; } .cert-content h3 { min-height: 0; } }
+	@media (prefers-reduced-motion: reduce) { .primary-link, .latest-card, .cert-card, .cert-image :global(img) { transition: none; } }
+</style>
